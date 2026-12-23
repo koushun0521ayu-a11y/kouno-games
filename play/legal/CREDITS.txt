@@ -1,0 +1,39 @@
+NOX CODE
+
+企画・制作・シナリオ:
+koushun0521ayu-a11y
+
+キャラクター画像:
+NOX CODE project author
+本作品のキャラクター画像は、作者による自作・作者監修の制作物です。
+
+背景画像:
+NOX CODE project author
+本作品の背景画像は、作者による自作・作者監修の制作物です。
+
+エンディング画像:
+NOX CODE project author
+
+音楽:
+NOX CODE project author
+boss_theme / depth_theme / ending_theme / event_theme / explore_theme /
+major_event_theme / miria_theme / title_theme / true_route_theme /
+custom_title / custom_facility / custom_explore / custom_miria /
+custom_major / custom_ending
+
+フォント（本編で使用する書体。体験版は外部フォント配信を利用しません）:
+Exo 2 — Copyright 2013 The Exo 2 Project Authors.
+Orbitron — Copyright 2018 The Orbitron Project Authors.
+Rajdhani — Copyright (c) 2014 Indian Type Foundry.
+各フォントは SIL Open Font License 1.1 に基づき使用しています。
+
+使用ライブラリ:
+React / React DOM — Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
+Lucide — Copyright (c) Lucide Icons and Contributors. ISC License.
+Lucideに含まれるFeather由来アイコン — Copyright (c) Cole Bemis. MIT License.
+詳細は THIRD_PARTY_NOTICES.txt を参照してください。
+
+問い合わせ先:
+https://github.com/koushun0521ayu-a11y/kouno-games/issues
+
+© 2026 koushun0521ayu-a11y. All rights reserved.

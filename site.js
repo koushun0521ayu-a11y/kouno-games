@@ -1,5 +1,27 @@
 'use strict';
 const $=s=>document.querySelector(s);
+const player=$('#trailer'), screenArea=$('#screen');
+for(const trigger of document.querySelectorAll('button[data-pv]')){
+  trigger.addEventListener('click',()=>{
+    const {pv,title,summary}=trigger.dataset;
+    const v=document.createElement('video');
+    v.controls=true;v.playsInline=true;v.muted=true;
+    v.setAttribute('aria-label',title+' 紹介PV');
+    v.poster='media/'+pv+'-poster.jpg';
+    v.src='media/'+pv+'-pv.mp4';
+    $('#trailer-name').textContent=title+'　紹介PV';
+    $('.film-caption').textContent=summary+(pv==='nox'?'（第1章の戦闘映像を含みます）':'（イメージイラスト）');
+    screenArea.replaceChildren(v);
+    player.showModal();
+    v.play().catch(()=>{});
+  });
+}
+player?.querySelector('button').addEventListener('click',()=>player.close());
+player?.addEventListener('click',e=>{if(e.target===player)player.close()});
+player?.addEventListener('close',()=>{
+  const v=screenArea.querySelector('video');
+  if(v){v.pause();v.removeAttribute('src');v.load();screenArea.replaceChildren()}
+});
 const menu=$('#menu'), toggle=$('#menu-toggle');
 function openMenu(isOpen){
   menu.classList.toggle('open',isOpen);

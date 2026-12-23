@@ -215,6 +215,38 @@ footer{padding:50px 0 32px;background:#050a12}
 .workshop details p{border-color:#ffffff42}
 .workshop summary{color:#baffed}
 .progress{position:fixed;z-index:30;inset:0 0 auto;height:3px;background:#16bcb8;transform-origin:left;pointer-events:none}
+.art.suns .gate-pic{object-position:54% 45%;filter:brightness(.8)}
+.art.suns .dragon-pic{object-fit:contain;object-position:50% 50%;width:94%;left:3%;height:97%;top:2%;filter:drop-shadow(0 6px 18px #15202396)}
+:is(.slide,.detail) .art.suns .dragon-pic{left:15%;width:86%;height:87%;top:1%;object-position:62% 48%}
+.art .core-pic{object-position:51% 38%}
+:is(.slide,.detail) .art.core .frame{width:75%;right:-7%;mask-image:linear-gradient(to right,transparent,#000 25%)}
+:is(.slide,.detail) .art.japan .frame{width:69%;right:-5%}
+.art .japan-pic{object-position:49% 24%}
+.cover .art .japan-pic{object-position:47% 40%}
+.cover .art .core-pic{object-position:53% 40%}
+.cover .art.suns .dragon-pic{top:-10%;height:100%;width:120%;left:-5%}
+.thumb .art.suns .dragon-pic,.plate .art.suns .dragon-pic{width:100%;left:0}
+.marks .preview .art.suns .dragon-pic{width:100%;left:0;height:128%;top:-3%}
+.marks .preview .art .japan-pic{object-position:50% 32%}
+.pill.live{border-color:#69dad9;color:#b3fffc}
+.trailer span{font:500 13px Arial;letter-spacing:.03em;color:#bbd4e3}
+.trailer .icon{border:1px solid currentColor;border-radius:50%;width:32px;height:32px;padding:6px}
+.trailer .icon path{fill:currentColor}
+.demo-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin:24px 0 17px}
+.demo-actions .cta{background:#072735;color:white}
+.demo-actions .trailer,.demo-actions .trailer>*{color:#0d514e}
+.save-info{font-size:14px;line-height:2;color:#3e4f54}
+.save-info a{color:#12605e;text-decoration:underline;text-underline-offset:3px;display:inline-block}
+body:has(dialog[open]){overflow:hidden}
+#trailer{margin:auto;width:min(1100px,94vw,calc((100dvh - 180px)*1.7778));max-height:96dvh;border:1px solid #354657;color:white;background:#081422;box-shadow:0 22px 100px #0009;padding-bottom:16px}
+#trailer::backdrop{background:#01060deb}
+#trailer .film-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 20px;gap:10px}
+.film-head h2{font-size:17px;line-height:1.4}
+.film-head button{display:grid;place-items:center;width:42px;height:42px;flex:none}
+.film-head button .icon{width:25px;height:25px}
+#screen video{display:block;width:100%;aspect-ratio:16/9;background:black}
+.film-caption,#trailer small{display:block;padding:14px 20px 0;font-size:14px;line-height:1.7}
+#trailer small{font-size:12px;color:#b6c6cc;padding-top:3px}
 .arrow{transition:transform .25s}
 @media(hover:hover){
  .entry:hover h3,.paper .return a:hover,.paper .back:hover{color:#146962}
@@ -421,4 +453,23 @@ footer{padding:50px 0 32px;background:#050a12}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(max-width:740px){
+ :is(.slide,.detail) .art.core .frame,:is(.slide,.detail) .art.japan .frame{inset:0;width:100%;mask-image:linear-gradient(black 60%,transparent)}
+ :is(.slide,.detail) .art.suns .dragon-pic{left:0;width:103%;height:80%;top:0;object-position:50% 25%}
+ :is(.slide,.detail) .art.japan .japan-pic{object-position:46% 12%}
+ .demo-actions{gap:15px}
+ .demo-actions .cta,.demo-actions .ink{font-size:13px}
+ .demo-actions .cta{padding-inline:15px}
+ .save-info{font-size:13px}
+ .trailer .icon{width:25px;height:25px;padding:4px}
+ .trailer span{font-size:12px}
+ .film-head h2{font-size:14px}
+ #trailer{width:94vw}
+ .film-caption,#trailer small{padding-inline:15px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #trailer{width:min(92vw,calc((96dvh - 54px)*1.7778));padding:0}
+ #trailer .film-head{padding-block:2px}
+ #trailer .film-caption,#trailer small{display:none}
 }
