@@ -18,6 +18,41 @@ for(const trigger of document.querySelectorAll('button[data-pv]')){
 }
 player?.querySelector('button').addEventListener('click',()=>player.close());
 player?.addEventListener('click',e=>{if(e.target===player)player.close()});
+const viewer=$('#viewer');
+if(viewer){
+  const frames=[...document.querySelectorAll('.stills figure')];
+  let index=0;
+  function display(i){
+    index=(i+frames.length)%frames.length;
+    const frame=frames[index], img=frame.querySelector('img').cloneNode();
+    img.loading='eager';
+    viewer.querySelector('.still-view').replaceChildren(img);
+    enlarge(false);
+    viewer.querySelector('p').textContent=`${index+1} / ${frames.length}　${frame.querySelector('figcaption').lastChild.textContent}`;
+  }
+  frames.forEach((frame,i)=>frame.querySelector('button').addEventListener('click',()=>{
+    display(i);viewer.showModal();
+  }));
+  const [zoom,close,prev,next]=viewer.querySelectorAll('button');
+  function enlarge(large){
+    const area=viewer.querySelector('.still-view');
+    area.classList.toggle('zoomed',large);
+    zoom.setAttribute('aria-pressed',String(large));
+    zoom.textContent=large?'全体表示':'拡大';
+    area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+    area.scrollTop=(area.scrollHeight-area.clientHeight)/2;
+  }
+  zoom.onclick=()=>enlarge(zoom.getAttribute('aria-pressed')!=='true');
+  close.onclick=()=>viewer.close();
+  prev.onclick=()=>display(index-1);
+  next.onclick=()=>display(index+1);
+  viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+  viewer.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();display(index+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+}
 player?.addEventListener('close',()=>{
   const v=screenArea.querySelector('video');
   if(v){v.pause();v.removeAttribute('src');v.load();screenArea.replaceChildren()}
